@@ -1,0 +1,10 @@
+{
+  "id": "alexhubwelcome",
+  "name": "ALEX Hub Welcome",
+  "description": "Configurable HumHub welcome module with editable text, tiles, and upcoming event settings.",
+  "version": "1.0.0",
+  "keywords": ["humhub", "welcome", "homepage", "configuration"],
+  "humhub": {
+    "minVersion": "1.14"
+  }
+}
