@@ -20,14 +20,14 @@ $pageData = [
 <style>
 .alexhub-welcome-page { margin: 8px auto 0; max-width: 1170px; padding: 0 15px; }
 .alexhub-section-spacer { margin-top: 12px; }
-.alexhub-welcome-page .panel { margin-bottom: 0; border-color: #e6e9ec; box-shadow: none; }
-.alexhub-welcome-page .panel-body { padding: 12px 14px; }
+.alexhub-welcome-page .card { margin-bottom: 0; border-color: #e6e9ec; box-shadow: none; background-color: #fff; }
+.alexhub-welcome-page .card-body { padding: 12px 14px; background-color: #fff; }
 .alexhub-footer-section { margin-top: 12px; }
 </style>
 
 <div class="alexhub-welcome-page">
-    <div class="panel panel-default">
-        <div class="panel-body">
+    <div class="card">
+        <div class="card-body">
             <?php if (trim((string)$pageData['pageTitle']) !== ''): ?>
                 <h3 style="margin-top: 0;"><?php echo alexHubEncode($pageData['pageTitle']); ?></h3>
             <?php endif; ?>
@@ -48,8 +48,8 @@ $pageData = [
     </div>
 
     <?php if (trim((string)$pageData['footerHtml']) !== ''): ?>
-        <div class="panel panel-default alexhub-footer-section">
-            <div class="panel-body">
+        <div class="card alexhub-footer-section">
+            <div class="card-body">
                 <?php echo $pageData['footerHtml']; ?>
             </div>
         </div>

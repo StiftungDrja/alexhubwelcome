@@ -281,8 +281,8 @@ try {
 /* ========================================================================== */
 .alexhub-welcome-page { margin: 8px auto 0; max-width: 1170px; padding: 0 15px; }
 .alexhub-section-spacer { margin-top: 12px; }
-.alexhub-welcome-page .panel { margin-bottom: 0; border-color: #e6e9ec; box-shadow: none; }
-.alexhub-welcome-page .panel-body { padding: 12px 14px; }
+.alexhub-welcome-page .card { margin-bottom: 0; border-color: #e6e9ec; box-shadow: none; background-color: #fff; }
+.alexhub-welcome-page .card-body { padding: 12px 14px; background-color: #fff; }
 .alexhub-events-list { margin: 0; padding: 0; list-style: none; }
 .alexhub-events-list li { display: flex; gap: 10px; align-items: flex-start; justify-content: space-between; padding: 0 0 8px 0; margin: 0 0 8px 0; border-bottom: 1px solid #edf0f2; }
 .alexhub-events-list li:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
@@ -304,7 +304,7 @@ try {
 .alexhub-events-pagination-slot.is-right { text-align: right; }
 .alexhub-events-pagination-status { color: #777; font-size: 12px; }
 .alexhub-events-pagination .btn { min-width: 88px; }
-.alexhub-sidebar-map-placeholder .panel-body { padding: 10px 12px; }
+.alexhub-sidebar-map-placeholder .card-body { padding: 10px 12px; }
 .alexhub-footer-section { margin-top: 12px; }
 .alexhub-footer-links { font-size: 13px; color: #555; }
 
@@ -319,8 +319,8 @@ try {
 <div class="alexhub-welcome-page">
     <div class="row">
         <div class="col-md-9">
-            <div class="panel panel-default">
-                <div class="panel-body">
+            <div class="card">
+                <div class="card-body">
                     <p><?php echo alexHubEncode($pageData['pageTitle']); ?></p>
                     <?php echo $pageData['mainTopHtml']; ?>
                     <?php echo $this->render('_tile-grid', [
@@ -328,8 +328,8 @@ try {
                         'columnClass' => 'col-sm-6 col-md-3',
                     ]); ?>
 
-                    <div class="panel panel-default alexhub-section-spacer" id="alexhub-events-panel">
-                        <div class="panel-body">
+                    <div class="card alexhub-section-spacer" id="alexhub-events-section">
+                        <div class="card-body">
                             <h4>Aktuelle Termine</h4>
 
                             <?php if (!empty($pageData['events'])): ?>
@@ -396,7 +396,7 @@ try {
                                     <div class="alexhub-events-pagination">
                                         <div class="alexhub-events-pagination-slot">
                                             <?php if (!empty($pageData['previousEventsPageUrl'])): ?>
-                                                <a class="btn btn-default btn-sm" href="<?php echo alexHubEncode($pageData['previousEventsPageUrl']); ?>">Neuere</a>
+                                                <a class="btn btn-secondary btn-sm" href="<?php echo alexHubEncode($pageData['previousEventsPageUrl']); ?>">Neuere</a>
                                             <?php endif; ?>
                                         </div>
                                         <div class="alexhub-events-pagination-slot is-center">
@@ -404,7 +404,7 @@ try {
                                         </div>
                                         <div class="alexhub-events-pagination-slot is-right">
                                             <?php if (!empty($pageData['nextEventsPageUrl'])): ?>
-                                                <a class="btn btn-default btn-sm" href="<?php echo alexHubEncode($pageData['nextEventsPageUrl']); ?>">Weitere</a>
+                                                <a class="btn btn-secondary btn-sm" href="<?php echo alexHubEncode($pageData['nextEventsPageUrl']); ?>">Weitere</a>
                                             <?php endif; ?>
                                         </div>
                                     </div>
@@ -428,16 +428,16 @@ try {
 
         <div class="col-md-3">
             <?php if (trim((string)$pageData['sidebarTopHtml']) !== ''): ?>
-                <div class="panel panel-default">
-                    <div class="panel-body">
+                <div class="card">
+                    <div class="card-body">
                         <?php echo $pageData['sidebarTopHtml']; ?>
                     </div>
                 </div>
             <?php endif; ?>
 
             <?php if ($showUserMapPanel): ?>
-                <div class="panel panel-default alexhub-section-spacer alexhub-sidebar-map-placeholder">
-                    <div class="panel-body">
+                <div class="card alexhub-section-spacer alexhub-sidebar-map-placeholder">
+                    <div class="card-body">
                         <?php echo \humhub\modules\usermap\widgets\MapView::widget([
                             'height' => '15em',
                             'showAsPanel' => false,
@@ -447,8 +447,8 @@ try {
             <?php endif; ?>
 
             <?php if (trim((string)$pageData['sidebarBottomHtml']) !== ''): ?>
-                <div class="panel panel-default alexhub-section-spacer">
-                    <div class="panel-body">
+                <div class="card alexhub-section-spacer">
+                    <div class="card-body">
                         <?php echo $pageData['sidebarBottomHtml']; ?>
                     </div>
                 </div>
@@ -457,8 +457,8 @@ try {
     </div>
 
     <?php if (trim((string)$pageData['footerHtml']) !== ''): ?>
-        <div class="panel panel-default alexhub-footer-section">
-            <div class="panel-body">
+        <div class="card alexhub-footer-section">
+            <div class="card-body">
                 <?php echo $pageData['footerHtml']; ?>
             </div>
         </div>

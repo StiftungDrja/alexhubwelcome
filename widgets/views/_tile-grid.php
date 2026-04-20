@@ -1,5 +1,6 @@
 <?php
 
+use humhub\modules\ui\icon\widgets\Icon;
 use yii\helpers\Html;
 
 if (!function_exists('alexHubTileEncode')) {
@@ -134,7 +135,7 @@ if ($columnClass === '') {
                         <?php endif; ?>
                     </div>
                     <?php if ($hasMemberCount): ?>
-                        <span class="alexhub-space-card-members"><span class="glyphicon glyphicon-user"></span><?php echo alexHubTileEncode((string)$memberCountValue); ?></span>
+                        <span class="alexhub-space-card-members"><?php echo Icon::get('user'); ?><?php echo alexHubTileEncode((string)$memberCountValue); ?></span>
                     <?php endif; ?>
                     <span class="alexhub-space-card-icon">
                         <?php if ($cardIconImage !== ''): ?>

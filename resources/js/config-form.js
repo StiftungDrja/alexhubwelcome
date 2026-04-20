@@ -200,11 +200,10 @@
                 }
             }
 
-            var storedFileNotes = row.querySelectorAll('p.text-muted');
+            var storedFileNotes = row.querySelectorAll('[data-role="stored-file-note"]');
             for (var n = 0; n < storedFileNotes.length; n++) {
-                if (storedFileNotes[n].textContent.indexOf('Stored files:') !== -1) {
+                if (storedFileNotes[n].parentNode) {
                     storedFileNotes[n].parentNode.removeChild(storedFileNotes[n]);
-                    break;
                 }
             }
 

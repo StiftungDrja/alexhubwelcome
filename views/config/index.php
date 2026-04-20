@@ -131,28 +131,28 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
 
     ob_start();
     ?>
-    <div class="panel panel-default alexhub-funnel-tile-config" data-row-index="<?php echo Html::encode($indexToken); ?>">
-        <div class="panel-heading">
+    <div class="card alexhub-funnel-tile-config" data-row-index="<?php echo Html::encode($indexToken); ?>">
+        <div class="card-header">
             <strong data-role="funnel-row-label">Funnel card <?php echo Html::encode($labelSuffix); ?></strong>
-            <button type="button" class="btn btn-xs btn-danger pull-right js-funnel-remove-row">Remove</button>
+            <button type="button" class="btn btn-sm btn-danger float-end js-funnel-remove-row">Remove</button>
         </div>
-        <div class="panel-body">
+        <div class="card-body">
             <div class="row">
                 <div class="col-md-4">
-                    <div class="form-group">
-                        <label class="control-label">Header preview</label>
+                    <div class="mb-3">
+                        <label class="form-label">Header preview</label>
                         <div>
                             <img src="<?php echo Html::encode($headerPreview); ?>" alt="Header preview" data-role="header-preview" data-fallback-src="<?php echo Html::encode($headerPreview); ?>" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 4px;">
                         </div>
                     </div>
-                    <div class="form-group">
-                        <label class="control-label">Icon preview</label>
+                    <div class="mb-3">
+                        <label class="form-label">Icon preview</label>
                         <div>
                             <img src="<?php echo Html::encode($iconPreview); ?>" alt="Icon preview" data-role="icon-preview" data-fallback-src="<?php echo Html::encode($iconPreview); ?>" style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ddd; border-radius: 6px;">
                         </div>
                     </div>
                     <?php if (!$isTemplate && (!empty($tile['headerImageFileId']) || !empty($tile['iconImageFileId']))): ?>
-                        <p class="text-muted" style="margin-bottom: 0;">
+                        <p class="text-muted" data-role="stored-file-note" style="margin-bottom: 0;">
                             Stored files:
                             <?php if (!empty($tile['headerImageFileId'])): ?>
                                 Header <?php echo Html::encode((string)$tile['headerImageFileId']); ?>
@@ -169,8 +169,8 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
                     $sourceName = $funnelFieldName('sourceMode');
                     $sourceTemplate = $fieldTemplate('sourceMode');
                     ?>
-                    <div class="form-group">
-                        <?php echo Html::label('Source mode', $inputId($sourceName), ['class' => 'control-label']); ?>
+                    <div class="mb-3">
+                        <?php echo Html::label('Source mode', $inputId($sourceName), ['class' => 'form-label']); ?>
                         <?php echo Html::dropDownList(
                             $sourceName,
                             (string)($tile['sourceMode'] ?? 'curated'),
@@ -182,8 +182,8 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
                     $spaceName = $funnelFieldName('spaceId');
                     $spaceTemplate = $fieldTemplate('spaceId');
                     ?>
-                    <div class="form-group js-space-fields">
-                        <?php echo Html::label('Space', $inputId($spaceName), ['class' => 'control-label']); ?>
+                    <div class="mb-3 js-space-fields">
+                        <?php echo Html::label('Space', $inputId($spaceName), ['class' => 'form-label']); ?>
                         <?php echo Html::dropDownList(
                             $spaceName,
                             $tile['spaceId'] ?? null,
@@ -194,22 +194,22 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
                     <div class="row">
                         <div class="col-md-6">
                             <?php $titleName = $funnelFieldName('title'); $titleTemplate = $fieldTemplate('title'); ?>
-                            <div class="form-group">
-                                <?php echo Html::label('Title', $inputId($titleName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Title', $inputId($titleName), ['class' => 'form-label']); ?>
                                 <?php echo Html::textInput($titleName, (string)($tile['title'] ?? ''), ['class' => 'form-control', 'data-name-template' => $titleTemplate, 'data-id-template' => $inputId($titleTemplate)]); ?>
                             </div>
                         </div>
                         <div class="col-md-6">
                             <?php $subtitleName = $funnelFieldName('subtitle'); $subtitleTemplate = $fieldTemplate('subtitle'); ?>
-                            <div class="form-group">
-                                <?php echo Html::label('Subtitle', $inputId($subtitleName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Subtitle', $inputId($subtitleName), ['class' => 'form-label']); ?>
                                 <?php echo Html::textInput($subtitleName, (string)($tile['subtitle'] ?? ''), ['class' => 'form-control', 'data-name-template' => $subtitleTemplate, 'data-id-template' => $inputId($subtitleTemplate)]); ?>
                             </div>
                         </div>
                     </div>
                     <?php $urlName = $funnelFieldName('url'); $urlTemplate = $fieldTemplate('url'); ?>
-                    <div class="form-group js-link-fields">
-                        <?php echo Html::label('Link URL', $inputId($urlName), ['class' => 'control-label']); ?>
+                    <div class="mb-3 js-link-fields">
+                        <?php echo Html::label('Link URL', $inputId($urlName), ['class' => 'form-label']); ?>
                         <?php echo Html::textInput($urlName, (string)($tile['url'] ?? ''), ['class' => 'form-control', 'data-name-template' => $urlTemplate, 'data-id-template' => $inputId($urlTemplate)]); ?>
                     </div>
                     <p class="text-muted js-funnel-mode-note" style="display:none; margin-top: -6px;">
@@ -218,14 +218,14 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
                     <div class="row">
                         <div class="col-md-6">
                             <?php $headerUrlName = $funnelFieldName('headerImageUrl'); $headerUrlTemplate = $fieldTemplate('headerImageUrl'); ?>
-                            <div class="form-group">
-                                <?php echo Html::label('Header image URL', $inputId($headerUrlName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Header image URL', $inputId($headerUrlName), ['class' => 'form-label']); ?>
                                 <?php echo Html::textInput($headerUrlName, (string)($tile['headerImageUrl'] ?? ''), ['class' => 'form-control', 'data-role' => 'header-url', 'data-name-template' => $headerUrlTemplate, 'data-id-template' => $inputId($headerUrlTemplate)]); ?>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
-                                <?php echo Html::label('Header upload', $inputId($headerUploadName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Header upload', $inputId($headerUploadName), ['class' => 'form-label']); ?>
                                 <?php echo Html::fileInput($headerUploadName, null, ['class' => 'form-control', 'data-role' => 'header-upload', 'data-name-template' => $headerUploadTemplate, 'data-id-template' => $inputId($headerUploadTemplate)]); ?>
                             </div>
                         </div>
@@ -233,14 +233,14 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
                     <div class="row">
                         <div class="col-md-6">
                             <?php $iconUrlName = $funnelFieldName('iconImageUrl'); $iconUrlTemplate = $fieldTemplate('iconImageUrl'); ?>
-                            <div class="form-group">
-                                <?php echo Html::label('Icon image URL', $inputId($iconUrlName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Icon image URL', $inputId($iconUrlName), ['class' => 'form-label']); ?>
                                 <?php echo Html::textInput($iconUrlName, (string)($tile['iconImageUrl'] ?? ''), ['class' => 'form-control', 'data-role' => 'icon-url', 'data-name-template' => $iconUrlTemplate, 'data-id-template' => $inputId($iconUrlTemplate)]); ?>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div class="form-group">
-                                <?php echo Html::label('Icon upload', $inputId($iconUploadName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Icon upload', $inputId($iconUploadName), ['class' => 'form-label']); ?>
                                 <?php echo Html::fileInput($iconUploadName, null, ['class' => 'form-control', 'data-role' => 'icon-upload', 'data-name-template' => $iconUploadTemplate, 'data-id-template' => $inputId($iconUploadTemplate)]); ?>
                             </div>
                         </div>
@@ -262,11 +262,11 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
 };
 ?>
 
-<div class="panel panel-default">
-    <div class="panel-heading">
+<div class="card">
+    <div class="card-header">
         <strong>alexhubwelcome module settings</strong>
     </div>
-    <div class="panel-body">
+    <div class="card-body">
         <?php if ($model->hasErrors()): ?>
             <div class="alert alert-danger"><?php echo Html::errorSummary($model); ?></div>
         <?php endif; ?>
@@ -284,26 +284,26 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
 
         <div class="row">
             <div class="col-md-6">
-                <div class="form-group">
-                    <?php echo Html::label('Page title', $inputId($formName . '[pageTitle]'), ['class' => 'control-label']); ?>
+                <div class="mb-3">
+                    <?php echo Html::label('Page title', $inputId($formName . '[pageTitle]'), ['class' => 'form-label']); ?>
                     <?php echo Html::textInput($formName . '[pageTitle]', $model->pageTitle, ['class' => 'form-control']); ?>
                 </div>
             </div>
             <div class="col-md-6">
-                <div class="form-group">
-                    <?php echo Html::label('Bottom headline', $inputId($formName . '[bottomHeadline]'), ['class' => 'control-label']); ?>
+                <div class="mb-3">
+                    <?php echo Html::label('Bottom headline', $inputId($formName . '[bottomHeadline]'), ['class' => 'form-label']); ?>
                     <?php echo Html::textInput($formName . '[bottomHeadline]', $model->bottomHeadline, ['class' => 'form-control']); ?>
                 </div>
             </div>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Main top HTML', $inputId($formName . '[mainTopHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Main top HTML', $inputId($formName . '[mainTopHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[mainTopHtml]', $model->mainTopHtml, ['class' => 'form-control', 'rows' => 6]); ?>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Main bottom HTML', $inputId($formName . '[mainBottomHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Main bottom HTML', $inputId($formName . '[mainBottomHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[mainBottomHtml]', $model->mainBottomHtml, ['class' => 'form-control', 'rows' => 6]); ?>
         </div>
 
@@ -311,63 +311,70 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
 
         <h4>Funnel page content</h4>
 
-        <div class="form-group">
-            <?php echo Html::label('Funnel page title', $inputId($formName . '[funnelPageTitle]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Funnel page title', $inputId($formName . '[funnelPageTitle]'), ['class' => 'form-label']); ?>
             <?php echo Html::textInput($formName . '[funnelPageTitle]', $funnelPageTitle, ['class' => 'form-control']); ?>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Funnel intro HTML', $inputId($formName . '[funnelMainTopHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Funnel intro HTML', $inputId($formName . '[funnelMainTopHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[funnelMainTopHtml]', $funnelMainTopHtml, ['class' => 'form-control', 'rows' => 6]); ?>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Funnel bottom HTML (optional)', $inputId($formName . '[funnelBottomHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Funnel bottom HTML (optional)', $inputId($formName . '[funnelBottomHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[funnelBottomHtml]', $funnelBottomHtml, ['class' => 'form-control', 'rows' => 5]); ?>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Sidebar top HTML', $inputId($formName . '[sidebarTopHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Sidebar top HTML', $inputId($formName . '[sidebarTopHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[sidebarTopHtml]', $model->sidebarTopHtml, ['class' => 'form-control', 'rows' => 7]); ?>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Sidebar bottom HTML', $inputId($formName . '[sidebarBottomHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Sidebar bottom HTML', $inputId($formName . '[sidebarBottomHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[sidebarBottomHtml]', $model->sidebarBottomHtml, ['class' => 'form-control', 'rows' => 6]); ?>
         </div>
 
-        <div class="form-group">
-            <?php echo Html::label('Footer HTML', $inputId($formName . '[footerHtml]'), ['class' => 'control-label']); ?>
+        <div class="mb-3">
+            <?php echo Html::label('Footer HTML', $inputId($formName . '[footerHtml]'), ['class' => 'form-label']); ?>
             <?php echo Html::textarea($formName . '[footerHtml]', $model->footerHtml, ['class' => 'form-control', 'rows' => 5]); ?>
         </div>
 
         <div class="row">
             <div class="col-md-3">
-                <div class="form-group">
-                    <?php echo Html::label('Future range in days', $inputId($formName . '[eventsFutureDays]'), ['class' => 'control-label']); ?>
+                <div class="mb-3">
+                    <?php echo Html::label('Future range in days', $inputId($formName . '[eventsFutureDays]'), ['class' => 'form-label']); ?>
                     <?php echo Html::input('number', $formName . '[eventsFutureDays]', $model->eventsFutureDays, ['class' => 'form-control', 'min' => 1]); ?>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="form-group">
-                    <?php echo Html::label('Number of events to show', $inputId($formName . '[eventsLimit]'), ['class' => 'control-label']); ?>
+                <div class="mb-3">
+                    <?php echo Html::label('Number of events to show', $inputId($formName . '[eventsLimit]'), ['class' => 'form-label']); ?>
                     <?php echo Html::input('number', $formName . '[eventsLimit]', $model->eventsLimit, ['class' => 'form-control', 'min' => 1]); ?>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="form-group">
-                    <?php echo Html::label('Max description length', $inputId($formName . '[maxEventDescriptionLength]'), ['class' => 'control-label']); ?>
+                <div class="mb-3">
+                    <?php echo Html::label('Max description length', $inputId($formName . '[maxEventDescriptionLength]'), ['class' => 'form-label']); ?>
                     <?php echo Html::input('number', $formName . '[maxEventDescriptionLength]', $model->maxEventDescriptionLength, ['class' => 'form-control', 'min' => 1]); ?>
                 </div>
             </div>
             <div class="col-md-3">
-                <div class="form-group" style="margin-top: 27px;">
-                    <div class="checkbox">
-                        <label>
-                            <?php echo Html::hiddenInput($formName . '[eventsPaginationEnabled]', 0); ?>
-                            <?php echo Html::checkbox($formName . '[eventsPaginationEnabled]', $model->eventsPaginationEnabled, ['value' => 1]); ?>
-                            Enable pagination
-                        </label>
+                <div class="mb-3" style="margin-top: 27px;">
+                    <div class="form-check">
+                        <?php echo Html::hiddenInput($formName . '[eventsPaginationEnabled]', 0); ?>
+                        <?php echo Html::input(
+                            'check' . 'box',
+                            $formName . '[eventsPaginationEnabled]',
+                            1,
+                            [
+                                'id' => $inputId($formName . '[eventsPaginationEnabled]'),
+                                'checked' => (bool)$model->eventsPaginationEnabled,
+                                'class' => 'form-check-input',
+                            ]
+                        ); ?>
+                        <?php echo Html::label('Enable pagination', $inputId($formName . '[eventsPaginationEnabled]'), ['class' => 'form-check-label']); ?>
                     </div>
                 </div>
             </div>
@@ -383,75 +390,75 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
             <?php $sourceMode = (string)($tile['sourceMode'] ?? 'curated'); ?>
             <?php if (!in_array($sourceMode, ['space', 'curated', 'funnel'], true)) { $sourceMode = 'curated'; } ?>
             <?php $sourceModeInputName = $fieldName($index, 'sourceMode'); ?>
-            <div class="panel panel-default alexhub-tile-config" data-tile-index="<?php echo $index; ?>">
-                <div class="panel-heading"><strong>Tile <?php echo $index + 1; ?></strong></div>
-                <div class="panel-body">
+            <div class="card alexhub-tile-config" data-tile-index="<?php echo $index; ?>">
+                <div class="card-header"><strong>Tile <?php echo $index + 1; ?></strong></div>
+                <div class="card-body">
                     <div class="row">
                         <div class="col-md-4">
-                            <div class="form-group">
-                                <label class="control-label">Header preview</label>
+                            <div class="mb-3">
+                                <label class="form-label">Header preview</label>
                                 <div><img src="<?php echo Html::encode($model->resolveTileHeaderImageUrl($index, $module)); ?>" alt="Header preview" style="max-width: 100%; height: auto; border: 1px solid #ddd; border-radius: 4px;"></div>
                             </div>
-                            <div class="form-group">
-                                <label class="control-label">Icon preview</label>
+                            <div class="mb-3">
+                                <label class="form-label">Icon preview</label>
                                 <div><img src="<?php echo Html::encode($model->resolveTileIconImageUrl($index, $module)); ?>" alt="Icon preview" style="width: 70px; height: 70px; object-fit: cover; border: 1px solid #ddd; border-radius: 6px;"></div>
                             </div>
                         </div>
                         <div class="col-md-8">
-                            <div class="form-group">
-                                <?php echo Html::label('Source mode', $inputId($sourceModeInputName), ['class' => 'control-label']); ?>
+                            <div class="mb-3">
+                                <?php echo Html::label('Source mode', $inputId($sourceModeInputName), ['class' => 'form-label']); ?>
                                 <?php echo Html::dropDownList($sourceModeInputName, $sourceMode, ['space' => 'Existing Space', 'curated' => 'Link', 'funnel' => 'Funnel page'], ['class' => 'form-control js-source-mode', 'data-role' => 'source-mode']); ?>
                             </div>
                             <div class="js-space-fields">
-                                <div class="form-group">
-                                    <?php echo Html::label('Space', $inputId($fieldName($index, 'spaceId')), ['class' => 'control-label']); ?>
+                                <div class="mb-3">
+                                    <?php echo Html::label('Space', $inputId($fieldName($index, 'spaceId')), ['class' => 'form-label']); ?>
                                     <?php echo Html::dropDownList($fieldName($index, 'spaceId'), $tile['spaceId'] ?? null, $spaceOptions, ['class' => 'form-control', 'prompt' => 'Select a space']); ?>
                                 </div>
                             </div>
                             <div class="js-curated-fields">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <?php echo Html::label('Title', $inputId($fieldName($index, 'title')), ['class' => 'control-label']); ?>
+                                        <div class="mb-3">
+                                            <?php echo Html::label('Title', $inputId($fieldName($index, 'title')), ['class' => 'form-label']); ?>
                                             <?php echo Html::textInput($fieldName($index, 'title'), (string)($tile['title'] ?? ''), ['class' => 'form-control']); ?>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <?php echo Html::label('Subtitle', $inputId($fieldName($index, 'subtitle')), ['class' => 'control-label']); ?>
+                                        <div class="mb-3">
+                                            <?php echo Html::label('Subtitle', $inputId($fieldName($index, 'subtitle')), ['class' => 'form-label']); ?>
                                             <?php echo Html::textInput($fieldName($index, 'subtitle'), (string)($tile['subtitle'] ?? ''), ['class' => 'form-control']); ?>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group js-link-fields">
-                                    <?php echo Html::label('Link URL', $inputId($fieldName($index, 'url')), ['class' => 'control-label']); ?>
+                                <div class="mb-3 js-link-fields">
+                                    <?php echo Html::label('Link URL', $inputId($fieldName($index, 'url')), ['class' => 'form-label']); ?>
                                     <?php echo Html::textInput($fieldName($index, 'url'), (string)($tile['url'] ?? ''), ['class' => 'form-control']); ?>
                                 </div>
                                 <p class="text-muted js-funnel-mode-note" style="display:none; margin-top: -6px;">Funnel page mode ignores Link URL and routes internally.</p>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <?php echo Html::label('Header image URL', $inputId($fieldName($index, 'headerImageUrl')), ['class' => 'control-label']); ?>
+                                        <div class="mb-3">
+                                            <?php echo Html::label('Header image URL', $inputId($fieldName($index, 'headerImageUrl')), ['class' => 'form-label']); ?>
                                             <?php echo Html::textInput($fieldName($index, 'headerImageUrl'), (string)($tile['headerImageUrl'] ?? ''), ['class' => 'form-control']); ?>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <?php echo Html::label('Header upload', $inputId($headerUploadName($index)), ['class' => 'control-label']); ?>
+                                        <div class="mb-3">
+                                            <?php echo Html::label('Header upload', $inputId($headerUploadName($index)), ['class' => 'form-label']); ?>
                                             <?php echo Html::fileInput($headerUploadName($index), null, ['class' => 'form-control']); ?>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <?php echo Html::label('Icon image URL', $inputId($fieldName($index, 'iconImageUrl')), ['class' => 'control-label']); ?>
+                                        <div class="mb-3">
+                                            <?php echo Html::label('Icon image URL', $inputId($fieldName($index, 'iconImageUrl')), ['class' => 'form-label']); ?>
                                             <?php echo Html::textInput($fieldName($index, 'iconImageUrl'), (string)($tile['iconImageUrl'] ?? ''), ['class' => 'form-control']); ?>
                                         </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="form-group">
-                                            <?php echo Html::label('Icon upload', $inputId($iconUploadName($index)), ['class' => 'control-label']); ?>
+                                        <div class="mb-3">
+                                            <?php echo Html::label('Icon upload', $inputId($iconUploadName($index)), ['class' => 'form-label']); ?>
                                             <?php echo Html::fileInput($iconUploadName($index), null, ['class' => 'form-control']); ?>
                                         </div>
                                     </div>
@@ -476,13 +483,13 @@ $renderFunnelRow = static function ($rowIndex, array $tile, bool $isTemplate = f
             <?php endforeach; ?>
         </div>
 
-        <div class="form-group">
-            <button type="button" class="btn btn-default" id="alexhub-add-funnel-row">Add funnel card</button>
+        <div class="mb-3">
+            <button type="button" class="btn btn-secondary" id="alexhub-add-funnel-row">Add funnel card</button>
         </div>
 
-        <div class="form-group">
+        <div class="mb-3">
             <?php echo Html::submitButton('Save settings', ['class' => 'btn btn-primary']); ?>
-            <?php echo Html::a('Cancel', $module->getConfigUrl(), ['class' => 'btn btn-default']); ?>
+            <?php echo Html::a('Cancel', $module->getConfigUrl(), ['class' => 'btn btn-secondary']); ?>
         </div>
 
         <?php ActiveForm::end(); ?>

@@ -251,7 +251,7 @@ class WelcomePageService
         ];
     }
 
-    public function buildPageUrl(int $pageNumber, string $pageParamName = 'eventsPage', string $anchor = 'alexhub-events-panel'): string
+    public function buildPageUrl(int $pageNumber, string $pageParamName = 'eventsPage', string $anchor = 'alexhub-events-section'): string
     {
         $pageNumber = max(1, $pageNumber);
         $queryParams = Yii::$app && Yii::$app->request ? Yii::$app->request->queryParams : [];
